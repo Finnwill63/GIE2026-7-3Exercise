@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIE Ventures — Student Portfolio Screening Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #2E4470;
+    --navy-pale: #EEF2F8;
+    --gold: #C8A84B;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --in-bg: #D1FAE5;
+    --in-text: #065F46;
+    --watch-bg: #FEF3C7;
+    --watch-text: #92400E;
+    --out-bg: #FEE2E2;
+    --out-text: #991B1B;
+    --border: #D1D5DB;
+    --row-alt: #F8FAFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #F4F6FA; color: var(--text); font-size: 15px; line-height: 1.6; }
+
+  /* COVER */
+  .cover { background: var(--navy); color: var(--white); padding: 72px 60px 60px; position: relative; overflow: hidden; }
+  .cover::before { content:''; position:absolute; top:-100px; right:-80px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(200,168,75,.18) 0%, transparent 70%); }
+  .cover::after  { content:''; position:absolute; bottom:-60px; left:28%; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(46,68,112,.5) 0%, transparent 70%); }
+  .cover-inner { max-width: 940px; position: relative; z-index: 1; }
+  .cover-eyebrow { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(200,168,75,.4); padding:4px 12px; border-radius:2px; margin-bottom:26px; }
+  .cover h1 { font-family:'DM Serif Display',serif; font-size:44px; font-weight:400; line-height:1.12; color:var(--white); margin-bottom:16px; }
+  .cover-sub { font-size:19px; color:var(--gold); font-weight:500; margin-bottom:34px; }
+  .cover-rule { width:56px; height:2px; background:var(--gold); margin-bottom:28px; }
+  .cover-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px 48px; font-size:13px; color:rgba(255,255,255,.72); }
+  .cover-meta strong { color:rgba(255,255,255,.95); }
+  .cover-note { margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:rgba(255,255,255,.48); font-style:italic; }
+
+  /* LAYOUT */
+  .container { max-width:1140px; margin:0 auto; padding:52px 40px; }
+
+  /* SECTION HEADER */
+  .section { margin-bottom:56px; }
+  .section-header { display:flex; align-items:center; gap:16px; margin-bottom:26px; padding-bottom:14px; border-bottom:2px solid var(--gold); }
+  .section-header h2 { font-family:'DM Serif Display',serif; font-size:27px; font-weight:400; color:var(--navy); }
+  .sn { width:32px; height:32px; background:var(--navy); color:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; flex-shrink:0; }
+
+  /* STAT CARDS */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  .stat-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:18px 20px; }
+  .stat-card .lbl { font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+  .stat-card .val { font-family:'DM Serif Display',serif; font-size:30px; color:var(--navy); }
+  .stat-card .val small { font-family:'DM Sans',sans-serif; font-size:14px; color:var(--muted); font-weight:400; }
+
+  /* OVERVIEW BODY */
+  .overview-body { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:24px 28px; line-height:1.8; }
+  .overview-body p { margin-bottom:12px; }
+  .overview-body p:last-child { margin-bottom:0; }
+  .pill { display:inline-block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; background:var(--navy-pale); color:var(--navy); border-radius:3px; padding:2px 8px; margin-right:5px; }
+
+  /* CALLOUT */
+  .callout { background:var(--watch-bg); border-top:2px solid #FCD34D; border-bottom:2px solid #FCD34D; padding:14px 20px; border-radius:4px; font-size:13.5px; color:var(--watch-text); margin-bottom:28px; display:flex; gap:12px; }
+  .callout-icon { font-size:17px; flex-shrink:0; margin-top:1px; }
+
+  /* SUMMARY TABLE */
+  .tbl-wrap { background:var(--white); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .sum-tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .sum-tbl thead tr { background:var(--navy); }
+  .sum-tbl thead th { color:var(--white); font-weight:600; padding:12px 14px; text-align:left; font-size:12px; letter-spacing:.04em; }
+  .sum-tbl thead th.c { text-align:center; }
+  .sum-tbl tbody tr { border-bottom:1px solid var(--border); }
+  .sum-tbl tbody tr:nth-child(even) { background:var(--row-alt); }
+  .sum-tbl tbody tr:hover { background:var(--navy-pale); }
+  .sum-tbl td { padding:11px 14px; vertical-align:middle; }
+  .tnm { font-weight:600; color:var(--navy); white-space:nowrap; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; min-width:38px; text-align:center; }
+  .b-in    { background:var(--in-bg);    color:var(--in-text); }
+  .b-watch { background:var(--watch-bg); color:var(--watch-text); }
+  .b-out   { background:var(--out-bg);   color:var(--out-text); }
+  .c-in    { background:var(--in-bg);    color:var(--in-text);    font-weight:700; font-size:15px; }
+  .c-watch { background:var(--watch-bg); color:var(--watch-text); font-weight:700; font-size:15px; }
+  .c-out   { background:var(--out-bg);   color:var(--out-text);   font-weight:700; font-size:15px; }
+  td.center { text-align:center; }
+
+  /* TEAM BLOCK */
+  .team-block { background:var(--white); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:42px; box-shadow:0 1px 5px rgba(0,0,0,.05); }
+  .team-header { background:var(--navy); padding:20px 28px; display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .team-header h3 { font-family:'DM Serif Display',serif; font-size:22px; color:var(--white); font-weight:400; }
+  .team-header .mbrs { font-size:13px; color:rgba(255,255,255,.62); }
+  .team-note { background:var(--watch-bg); border-bottom:1px solid #FCD34D; padding:12px 20px; font-size:13px; color:var(--watch-text); font-style:italic; }
+
+  /* SCORECARD TABLE */
+  .sc-wrap { overflow-x:auto; }
+  .sc-tbl { width:100%; border-collapse:collapse; font-size:13px; }
+  .sc-tbl thead tr { background:var(--navy-pale); }
+  .sc-tbl thead th { color:var(--navy); font-weight:600; padding:9px 11px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; border-bottom:2px solid var(--border); text-align:center; }
+  .sc-tbl thead th.left { text-align:left; }
+  .sc-tbl tbody tr { border-bottom:1px solid var(--border); }
+  .sc-tbl tbody tr:nth-child(even) { background:var(--row-alt); }
+  .sc-tbl td { padding:9px 11px; vertical-align:top; }
+  .co-name { font-weight:600; }
+  .sc-num { font-weight:700; color:var(--navy); font-size:14px; text-align:center; }
+  .sc-tot { font-weight:700; color:var(--navy); font-size:15px; text-align:center; }
+  .rat { color:#374151; line-height:1.5; font-size:12.5px; }
+
+  /* HIGHLIGHTS */
+  .hi-area { background:linear-gradient(to right,#F8FAFC,var(--white)); border-top:1px solid var(--border); padding:18px 28px; }
+  .hi-lbl { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:11px; }
+  .hi-item { display:flex; gap:12px; margin-bottom:9px; }
+  .hi-item:last-child { margin-bottom:0; }
+  .hi-co { font-weight:600; color:var(--navy); white-space:nowrap; font-size:13px; min-width:140px; }
+  .hi-note { font-size:13px; color:var(--muted); line-height:1.55; }
+
+  footer { background:var(--navy); color:rgba(255,255,255,.48); font-size:12px; text-align:center; padding:28px 40px; margin-top:48px; }
+  footer strong { color:rgba(255,255,255,.8); }
+
+  @media (max-width: 700px) {
+    .stats { grid-template-columns:1fr 1fr; }
+    .cover { padding:48px 24px 48px; }
+    .container { padding:36px 16px; }
+    .cover-meta { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">GIE Ventures · April 2026</div>
+    <h1>Student Portfolio<br>Screening Report</h1>
+    <div class="cover-sub">7→3 Culling Exercise · April 10, 2026</div>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">
+      <div><strong>Course:</strong> BUSI 301: Entrepreneurship &amp; Venture Capital</div>
+      <div><strong>School:</strong> UNC Kenan-Flagler Business School</div>
+      <div><strong>Partner:</strong> Aalto University &amp; University of Helsinki R2B</div>
+      <div><strong>In-Country:</strong> Helsinki · Tallinn · Stockholm, May 12–22, 2026</div>
+    </div>
+    <div class="cover-note">Prepared for Aalto University and University of Helsinki Research-to-Business partners. All six student teams are represented in this report.</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 1. OVERVIEW -->
+  <div class="section">
+    <div class="section-header"><div class="sn">1</div><h2>Overview</h2></div>
+    <div class="stats">
+      <div class="stat-card"><div class="lbl">Teams</div><div class="val">6</div></div>
+      <div class="stat-card"><div class="lbl">Companies Screened</div><div class="val">42</div></div>
+      <div class="stat-card"><div class="lbl">Advancing to Deep Dive</div><div class="val">18</div></div>
+      <div class="stat-card"><div class="lbl">Final Presentations</div><div class="val" style="font-size:20px;padding-top:4px">May 15<small style="font-size:12px">, Helsinki</small></div></div>
+    </div>
+    <div class="overview-body">
+      <p>As part of <strong>BUSI 301: Entrepreneurship and Venture Capital</strong>, UNC Kenan-Flagler student teams conducted an initial screening of university spinout companies drawn from the Aalto University and University of Helsinki Research-to-Business (R2B) portfolios. Each of the six teams was assigned seven companies and evaluated them against three investment criteria during the April 10, 2026 pre-departure intensive.</p>
+      <p>
+        <span class="pill">Q1</span>Fund Returner? Could it exit €250M+? &nbsp;
+        <span class="pill">Q2</span>Founder-Market Fit? Unfair advantage in this market? &nbsp;
+        <span class="pill">Q3</span>Why Now? Clear inflection point today?
+      </p>
+      <p>Each dimension scored 1–5. Teams targeted exactly <strong>3 IN decisions</strong> per portfolio. Companies marked IN advance to full investment memo and term sheet work, culminating in presentations at Aalto University on <strong>May 15, 2026</strong>. All six teams reached 3 IN decisions; 18 companies advance to deep dive.</p>
+    </div>
+  </div>
+
+  <!-- 2. CROSS-TEAM SUMMARY -->
+  <div class="section">
+    <div class="section-header"><div class="sn">2</div><h2>Cross-Team Summary</h2></div>
+    <div class="tbl-wrap">
+      <table class="sum-tbl">
+        <thead><tr>
+          <th>Team</th>
+          <th>Members</th>
+          <th class="c">IN</th>
+          <th class="c">WATCH</th>
+          <th class="c">OUT</th>
+          <th>Companies → Deep Dive</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td class="tnm">Koivu (Birch)</td>
+            <td>Roland · Travis · Colin · Courtney</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">0</td>
+            <td class="center c-out">4</td>
+            <td>HICOMRI · NeGenYASA · SuperBase Solutions</td>
+          </tr>
+          <tr>
+            <td class="tnm">Mänty (Scots Pine)</td>
+            <td>Anika · Kirsten · Ria · Scotty</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">2</td>
+            <td class="center c-out">2</td>
+            <td>Colorific · AgentFormers · ReCurE</td>
+          </tr>
+          <tr>
+            <td class="tnm">Pajupuu (Willow)</td>
+            <td>Jordi · Erin · Ryan · Drew</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">1</td>
+            <td class="center c-out">3</td>
+            <td>AdCAb · PrinSys · Discharge Innovations</td>
+          </tr>
+          <tr>
+            <td class="tnm">Tammi (Oak)</td>
+            <td>Dylan · Meaghan · Diya · Johnny</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">4</td>
+            <td class="center c-out">0</td>
+            <td>BioS3nse · FireSafe · ORCA</td>
+          </tr>
+          <tr>
+            <td class="tnm">Lehmus (Linden)</td>
+            <td>Aryaman · Eva · Reginald · Jacob</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">2</td>
+            <td class="center c-out">2</td>
+            <td>SymptoSonic · Mitoguarder · Stop Seizures</td>
+          </tr>
+          <tr>
+            <td class="tnm">Kuusi (Spruce)</td>
+            <td>Shuban · John · Joey · Aryan</td>
+            <td class="center c-in">3</td>
+            <td class="center c-watch">0</td>
+            <td class="center c-out">4</td>
+            <td>NAVIGATOR · Futumine · TrueScreen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /section 2 -->
+
+  <!-- 3. TEAM SCORECARDS -->
+  <div class="section">
+    <div class="section-header"><div class="sn">3</div><h2>Team Scorecards &amp; Highlights</h2></div>
+
+    <!-- KOIVU -->
+    <div class="team-block">
+      <div class="team-header"><h3>Koivu (Birch)</h3><div class="mbrs">Roland · Travis · Colin · Courtney</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">Bubbles with Benefits</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-tot">8</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Large bio-packaging incumbents (Stora Enso, Sealed Air) already pivoting to sustainable alternatives, eroding the moat despite strong regulatory tailwinds.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">HICOMRI</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Cross-field-strength MRI coil compatibility — no competitor offers a single coil across low, mid, and ultra-high field systems. AI-enabled low-field MRI and recent FDA clearances open the window now.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">Diamant</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-num">4</td><td class="sc-tot">10</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Aalto nanosatellite heritage is strong, but government/defense procurement cycles create cash-flow timing risk for a small fund.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">CryoTherm</td><td class="sc-num">3</td><td class="sc-num">5</td><td class="sc-num">3</td><td class="sc-tot">11</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Maximum founder-market fit (Pekola), but exit ceiling likely €50–80M in a sub-niche acquirer pool.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">SootSense</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-tot">8</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Smallest market opportunity in the portfolio; air quality regulation adoption cycles run 5–10 years.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">NeGenYASA</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-tot">13</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Mercedes/YASA acquisition directly validates exit thesis. 50% material reduction serves EV, eVTOL, wind, and marine markets simultaneously.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">SuperBase Solutions</td><td class="sc-num">5</td><td class="sc-num">3</td><td class="sc-num">4</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">€9B TAM — sustainable TBD process IP serves plastic recycling, biofuels, CO₂ capture, and fine chemical decarbonization. Ideal specialty-chemical acquisition target.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">HICOMRI</div><div class="hi-note">The "every hospital upgrading its scanner becomes an automatic customer without coil replacement" insight was the sharpest commercial observation from this team.</div></div>
+        <div class="hi-item"><div class="hi-co">NeGenYASA</div><div class="hi-note">Team correctly identified the Mercedes/YASA precedent as direct exit validation and mapped all four electrification verticals.</div></div>
+      </div>
+    </div>
+
+    <!-- MÄNTY -->
+    <div class="team-block">
+      <div class="team-header"><h3>Mänty (Scots Pine)</h3><div class="mbrs">Anika · Kirsten · Ria · Scotty</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">DEUS</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-num">4</td><td class="sc-tot">9</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">State-of-the-art agentic AI for energy optimization, but zero leadership transparency makes trust difficult. Strong technology, insufficient people diligence.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">Colorific</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-tot">13</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">EU Green Deal tightening mycotoxin limits creates mandatory demand. Strong DNA nanotechnology expertise; needs commercial leadership to match the science.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">Droplet Instruments</td><td class="sc-num">2</td><td class="sc-num">4</td><td class="sc-num">2</td><td class="sc-tot">8</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Impressive wetting science (multiple patents), but TAM capped at ~€200–400M globally — hard fail on fund-returner threshold.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">IdealAQ</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-tot">8</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Technology works, but UFP monitoring regulation not yet enacted. QuantAQ already in market. Worth monitoring as regulatory landscape evolves.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">AgentFormers</td><td class="sc-num">3</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Prof. Sasu Tarkoma leads Helsinki CS. Active pilots with CSC, City of Helsinki, and Helsinki University Hospital. Named commercial product lead — rare for a spinout.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">CloViC</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-tot">7</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Most commercially advanced pick — paying clients, named BD — but narrow IEC 61499 addressable pool limits scalability.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">ReCurE</td><td class="sc-num">5</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-tot">14</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Prof. Klefström + UCSF/Goga collaboration. US DoD Breast Cancer Breakthrough Award. OmoMYC entering clinical trials signals MYC-targeting window opening.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">AgentFormers</div><div class="hi-note">Identifying active hospital and government pilots — and the named product lead — as the decisive differentiator over other AI-platform spinouts showed strong commercial diligence instincts.</div></div>
+        <div class="hi-item"><div class="hi-co">ReCurE</div><div class="hi-note">Detailed preclinical return modeling (conservative €500M–1.5B; bull €10B+) and correct framing of the "undruggable target" narrative as a timing signal.</div></div>
+      </div>
+    </div>
+
+    <!-- PAJUPUU -->
+    <div class="team-block">
+      <div class="team-header"><h3>Pajupuu (Willow)</h3><div class="mbrs">Jordi · Erin · Ryan · Drew</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">AdCAb</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Platform-level oncology potential with strong translational and commercialization experience. Clinical timelines are long but upside justifies venture attention.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">ProSQu</td><td class="sc-num">2</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-tot">9</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Strong technical team, but quantum computing market too early; commercialization timelines unclear; insufficient near-term scalability.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">PrinSys</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-num">4</td><td class="sc-tot">11</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Scalable adoption across commercial building infrastructure; rising property damage costs and smart-building growth provide clear immediate need.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">BOMP</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-tot">9</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Risk of becoming a feature within a larger platform; limited differentiation; slow enterprise sales cycles.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">Discharge Innovations</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-num">5</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Clearest "Why Now" in the portfolio: surging EV adoption + mandatory battery recycling regulation as simultaneous forcing functions.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">SkyWake</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-tot">8</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Niche, government-dependent market; limited differentiation; institutional buyer pace constrains urgency.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">NeuroEye Insight</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-tot">10</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Strong AI diagnostics market and timing, but incumbent competition and moderate team execution risk create uncertainty around top-tier exit.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">Discharge Innovations</div><div class="hi-note">Highest "Why Now" score in the cohort (5/5) — correctly mapping EV adoption curves and incoming EU battery recycling mandates as simultaneous forcing functions.</div></div>
+        <div class="hi-item"><div class="hi-co">PrinSys</div><div class="hi-note">Identified smart-building infrastructure as a scalability vector, extending the addressable market beyond the initial use case.</div></div>
+      </div>
+    </div>
+
+    <!-- TAMMI -->
+    <div class="team-block">
+      <div class="team-header"><h3>Tammi (Oak)</h3><div class="mbrs">Dylan · Meaghan · Diya · Johnny</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">BioS3nse</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-num">5</td><td class="sc-tot">14</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">World-class PI (Helsinki Institute of Biotechnology, ERC grantee). Graphene oxide nanocoating solves known CGM sensor degradation. GLP-1 drug ecosystem creates massive companion-device demand in a $16–25B market.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">SPAI-DT</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-tot">9</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Solid sensors+AI+digital-twin tech stack, but fragmented B2B infrastructure SaaS market with sub-€100M typical exits.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">FireSafe</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-num">5</td><td class="sc-tot">14</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">EU SVHC bans forcing industry to abandon conventional FR products now. Team covers chemistry, regulatory (15yr), and industrial R&D (20yr). Pilots with Finnish manufacturers Q1 2026.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">MyShroom</td><td class="sc-num">3</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-tot">10</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Credible Helsinki team; taste advantage over soy/pea proteins is real, but €250M exit path needs clearer route to scale.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">UltraPlex</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-num">4</td><td class="sc-tot">9</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Post-COVID LNP/mRNA validation creates real demand, but IP heavily concentrated in Alnylam/Moderna/Pfizer. Needs clearer differentiation and named team.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">Vesti</td><td class="sc-num">2</td><td class="sc-num">2</td><td class="sc-num">2</td><td class="sc-tot">6</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Novel balance measurement confirmed by Aalto portfolio; aging population tailwind. Exit possible if clinically validated, but team/IP require further diligence.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">ORCA</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-tot">14</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Camera-based approach eliminates bone-fixed tracking arrays — simpler, far cheaper than €1M+ Mako/Stryker systems. 595M OA patients globally; ortho robotics 17% CAGR to $8.3B by 2034.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">BioS3nse</div><div class="hi-note">Identifying GLP-1/GIP drug ecosystem as a downstream CGM demand driver — not just direct diabetes market sizing — showed sophisticated second-order market mapping.</div></div>
+        <div class="hi-item"><div class="hi-co">FireSafe</div><div class="hi-note">Regulatory timing precision: correctly isolated EU SVHC ban enforcement as a demand-forcing mechanism rather than a general ESG trend argument.</div></div>
+      </div>
+    </div>
+
+    <!-- LEHMUS -->
+    <div class="team-block">
+      <div class="team-header"><h3>Lehmus (Linden)</h3><div class="mbrs">Aryaman · Eva · Reginald · Jacob</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">Myocopia</td><td class="sc-num">1</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-tot">8</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Strong science (Katajisto, Gopalakrishnan, Balakina) but cultivated meat capital intensity and category headwinds make this a watch rather than top conviction.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">SymptoSonic</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-tot">13</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">World-class speech biomarker research + real commercialization experience + digital health operating exposure. Window for a defensible category leader is open.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">Mitoguarder</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">5</td><td class="sc-tot">13</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Team spans mitochondrial biology, medicinal chemistry, translational science, and commercialization. Pharma under pressure to find differentiated assets in important disease areas.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">Smart Gas Sensor</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-num">1</td><td class="sc-tot">6</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Strong nanomaterials/sensing technical depth, but weak market clarity and no urgent adoption trigger clearly identifiable.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">Stop Seizures</td><td class="sc-num">5</td><td class="sc-num">3</td><td class="sc-num">4</td><td class="sc-tot">12</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Epilepsy is a large, validated, persistent global market. Scientifically credible team closely tied to the problem. Neurological disorders remain under-addressed with significant treatment gaps.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">Plastech</td><td class="sc-num">2</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-tot">7</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Pre-company stage; no strong regulatory, reimbursement, or adoption trigger to establish urgency.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">Brain-Informed</td><td class="sc-num">2</td><td class="sc-num">2</td><td class="sc-num">3</td><td class="sc-tot">7</td><td class="center"><span class="badge b-watch">WATCH</span></td><td class="rat">Important stroke rehabilitation space; grounded neuroscience work. Missing: productization path, distribution insight, and founder-level company-building evidence.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">SymptoSonic</div><div class="hi-note">Insight that a proprietary symptom data moat — not just the model — is the competitive defensibility driver showed strong 7 Powers thinking.</div></div>
+        <div class="hi-item"><div class="hi-co">Mitoguarder</div><div class="hi-note">Correctly framed pharma's "pressure to find differentiated assets" as a pull-side timing argument, going beyond simply listing disease area importance.</div></div>
+      </div>
+    </div>
+
+    <!-- KUUSI -->
+    <div class="team-block">
+      <div class="team-header"><h3>Kuusi (Spruce)</h3><div class="mbrs">Shuban · John · Joey · Aryan</div></div>
+      <div class="sc-wrap"><table class="sc-tbl">
+        <thead><tr><th style="width:28px">#</th><th class="left">Company</th><th>Q1</th><th>Q2</th><th>Q3</th><th>/15</th><th>Decision</th><th class="left">Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td class="co-name">NAVIGATOR</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-tot">13</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Theranostics M&A boom with Big Pharma aggressively acquiring early-stage assets. Laakkonen's proprietary brain-targeting molecule is a credible near-term acquisition target in a sector where €500M+ exits are routine.</td></tr>
+          <tr><td class="center">2</td><td class="co-name">AC COMP</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-num">2</td><td class="sc-tot">7</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Industrial hydrogen compression is a small market; hydrogen is not scaling as fast as competing clean energy mechanisms; founder has consulting rather than technical background.</td></tr>
+          <tr><td class="center">3</td><td class="co-name">Futumine</td><td class="sc-num">4</td><td class="sc-num">4</td><td class="sc-num">3</td><td class="sc-tot">11</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">PCBs carry 400–800x higher gold concentration than mined ore; comp exits support 40x+ multiples. Founder has prior company exit and deep acoustics/electronics research. Scaling requires local licensing infrastructure still forming.</td></tr>
+          <tr><td class="center">4</td><td class="co-name">TrueScreen</td><td class="sc-num">5</td><td class="sc-num">5</td><td class="sc-num">4</td><td class="sc-tot">14</td><td class="center"><span class="badge b-in">IN</span></td><td class="rat">Exceptional three-founder team: Erikson (Johns Hopkins tumor microenvironment), Rannikko (HUS urology consulting), Mirtti (Chief Physician of uropathology at HUS + Helsinki Cancer Institute). Proprietary algorithm directly addresses the urgent overdiagnosis/unnecessary-biopsy problem.</td></tr>
+          <tr><td class="center">5</td><td class="co-name">WoundSprayIQ</td><td class="sc-num">3</td><td class="sc-num">3</td><td class="sc-num">5</td><td class="sc-tot">11</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Experienced CEO with med-tech launch history, but 3D burn-wound mapping moat is likely replicable quickly without a defensible patent.</td></tr>
+          <tr><td class="center">6</td><td class="co-name">AR4U</td><td class="sc-num">1</td><td class="sc-num">3</td><td class="sc-num">2</td><td class="sc-tot">6</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">No clear moat — Amazon Alexa and existing safety necklaces cover the same use case. Founder's background is in lighting and furniture, not fast-paced startup scaling.</td></tr>
+          <tr><td class="center">7</td><td class="co-name">GreenSense</td><td class="sc-num">2</td><td class="sc-num">5</td><td class="sc-num">2</td><td class="sc-tot">9</td><td class="center"><span class="badge b-out">OUT</span></td><td class="rat">Exceptionally strong founding team (5/5 Q2) but no product focus: insole tech fails without shoes; clothing tags require dementia/Parkinson's patients to remember to move sensors. Saturated market.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hi-area">
+        <div class="hi-lbl">Selected Highlights</div>
+        <div class="hi-item"><div class="hi-co">TrueScreen</div><div class="hi-note">Strongest founder-market fit analysis in the cohort: all three PIs were mapped to specific product needs (Erikson — tumor microenvironment; Rannikko — HUS urology consulting; Mirtti — Chief Physician + Helsinki Cancer Institute).</div></div>
+        <div class="hi-item"><div class="hi-co">GreenSense</div><div class="hi-note">Honest tension surfaced: exceptional founding team awarded 5/5 on Q2, yet OUT held because technology focus gaps and patient compliance issues override team quality — good investment discipline.</div></div>
+      </div>
+    </div>
+
+  </div><!-- /section 3 -->
+</div><!-- /container -->
+
+<footer>
+  <strong>GIE Ventures — Student Portfolio Screening Report</strong> &nbsp;·&nbsp; BUSI 301: Entrepreneurship and Venture Capital &nbsp;·&nbsp; UNC Kenan-Flagler Business School &nbsp;·&nbsp; April 10, 2026<br>
+  Prepared for Aalto University &amp; University of Helsinki Research-to-Business Partners
+</footer>
+
+</body>
+</html>
